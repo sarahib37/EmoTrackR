@@ -1,70 +1,235 @@
-# Getting Started with Create React App
+# EmoTrackR – Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A React-based web application for facial emotion recognition, providing an interactive interface for submitting facial images and viewing emotion classification results.
 
-## Available Scripts
+<p align="center">
+  <a href="https://emo-track-r.vercel.app/">Live Application</a> ·
+  <a href="https://github.com/sarahib37/EmoTrackR-backend">Backend Repository</a>
+</p>
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## 1. Project Overview
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+EmoTrackR is a computer vision application that explores automated facial emotion recognition using deep learning.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+The frontend provides the user-facing interface through which users interact with the system. It communicates with a separately deployed Flask REST API, which processes uploaded images and performs emotion classification using a trained TensorFlow/Keras model.
 
-### `npm test`
+The application and backend are maintained in separate repositories and deployed independently using Vercel.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+**Live Demo:** https://emo-track-r.vercel.app/
 
-### `npm run build`
+## 2. Problem
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Facial expressions provide visual cues that can be used in emotion recognition research and applications. However, manually interpreting expressions can be subjective and inconsistent.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+EmoTrackR explores the use of machine learning and computer vision to automate the classification of facial expressions through an accessible web interface.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+The frontend addresses the interaction layer of this problem by providing a way to submit images, communicate with the prediction API and present the resulting classification.
 
-### `npm run eject`
+## 3. Key Features
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+- **Interactive User Interface:** React-based interface for interacting with the emotion recognition system.
+- **API Integration:** Communicates with the Flask backend to submit images for classification.
+- **Image Submission:** Supports sending image data to the backend prediction endpoint.
+- **Prediction Integration:** Receives and presents classification results returned by the backend.
+- **Component-Based Architecture:** Uses reusable React components to organise the application.
+- **Responsive Interface:** Provides a web-based interface accessible through modern browsers.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## 4. Technology Stack
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+| Technology | Purpose |
+|---|---|
+| React 18 | Frontend application development |
+| JavaScript | Application logic |
+| Axios | HTTP communication with the backend |
+| Redux | Application state management |
+| Firebase | Application integration |
+| Styled Components | Component-level styling |
+| Swiper | Interactive slider functionality |
+| Font Awesome | Interface icons |
+| React Circular Progressbar | Circular progress visualisation |
+| Create React App | Development and production build tooling |
+| Vercel | Frontend deployment |
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## 5. System Architecture
 
-## Learn More
+EmoTrackR uses a decoupled frontend-backend architecture.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```mermaid
+flowchart TD
+    A[User] --> B[React Frontend]
+    B --> C[Image Submission]
+    C --> D[Axios HTTP Request]
+    D --> E[Flask REST API]
+    E --> F[TensorFlow/Keras Model]
+    F --> G[Emotion Classification]
+    G --> H[JSON Response]
+    H --> B
+    B --> I[Display Prediction]
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Application Workflow
 
-### Code Splitting
+1. The user accesses the EmoTrackR web application.
+2. The frontend collects the image submitted for analysis.
+3. Axios sends the image to the backend prediction endpoint.
+4. The Flask API preprocesses the image and passes it to the trained classification model.
+5. The backend returns the prediction result.
+6. The frontend receives and displays the classification response.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## 6. Repository Structure
 
-### Analyzing the Bundle Size
+```text
+EmoTrackR/
+│
+├── public/
+│   └── Static assets
+│
+├── src/
+│   └── Application source code
+│
+├── .gitignore
+├── package.json
+├── package-lock.json
+└── README.md
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+The `src/` directory contains the React application implementation, while `public/` contains static assets served by the application.
 
-### Making a Progressive Web App
+## 7. Getting Started
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+### Prerequisites
 
-### Advanced Configuration
+- Node.js
+- npm
+- Git
+- Access to the deployed EmoTrackR backend API
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+### Clone the repository
 
-### Deployment
+```bash
+git clone https://github.com/sarahib37/EmoTrackR.git
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+cd EmoTrackR
+```
 
-### `npm run build` fails to minify
+### Install dependencies
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```bash
+npm install
+```
+
+### Configure Backend Connectivity
+
+The frontend communicates with the separately deployed Flask API.
+
+Configure the backend URL using the API configuration already defined in the application.
+
+For local development, ensure the frontend points to the appropriate local or deployed backend address.
+
+Do not commit private credentials or secret configuration values to GitHub.
+
+### Start the development server
+
+```bash
+npm start
+```
+
+The application will be available at:
+
+```text
+http://localhost:3000
+```
+
+### Create a production build
+
+```bash
+npm run build
+```
+
+This generates an optimised production build in the `build/` directory.
+
+## 8. Backend Integration
+
+The frontend communicates with the EmoTrackR backend through its REST API.
+
+**Backend Repository:**  
+https://github.com/sarahib37/EmoTrackR-backend
+
+The primary prediction route is:
+
+```http
+POST /predict
+```
+
+The endpoint accepts image data using `multipart/form-data` and returns the model's emotion classification result.
+
+The backend is responsible for image preprocessing, TensorFlow model inference and classification. The frontend handles user interaction and presentation of the returned result.
+
+## 9. Deployment
+
+The frontend is deployed independently on Vercel.
+
+**Production Application:**
+
+https://emo-track-r.vercel.app/
+
+The frontend communicates with the separately deployed backend API. The production API address must be configured correctly for successful prediction requests.
+
+## 10. Screenshots and Demonstration
+
+Screenshots and a short demonstration of the application will be added here.
+
+Suggested documentation assets:
+
+```text
+docs/
+├── screenshots/
+│   ├── home-page.png
+│   ├── image-submission.png
+│   └── prediction-result.png
+│
+└── demo/
+    └── emotrackr-demo.mp4
+```
+
+Once added, screenshots can be displayed using:
+
+```markdown
+![EmoTrackR Application](docs/screenshots/home-page.png)
+```
+
+A short screen recording can demonstrate the image submission workflow and the resulting emotion classification.
+
+## 11. Limitations
+
+- Classification is limited to the emotion categories supported by the trained backend model.
+- Prediction quality depends on the input image and the model's training and evaluation characteristics.
+- The frontend depends on backend availability to perform predictions.
+- The application provides model-generated facial expression classifications, not definitive assessments of a person's internal emotional state.
+
+## 12. Future Improvements
+
+- Improve frontend input validation and error handling.
+- Add clearer loading and prediction states.
+- Improve accessibility and responsive behaviour.
+- Provide more informative prediction visualisations.
+- Add automated frontend integration tests.
+- Improve communication and error reporting between the frontend and backend.
+
+## 13. Related Repository
+
+**Backend:** [EmoTrackR-backend](https://github.com/sarahib37/EmoTrackR-backend)
+
+**Live Application:** [EmoTrackR](https://emo-track-r.vercel.app/)
+
+---
+
+## Author
+
+**Igwe-Benson Izibediomze Sarah**
+
+Computer Science Graduate | Software Developer | Machine Learning Enthusiast
+
+[GitHub Profile](https://github.com/sarahib37)
